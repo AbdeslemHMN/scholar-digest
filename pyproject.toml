@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scholar-digest"
+version = "0.1.0"
+description = "Local CLI tool to enrich and summarize Google Scholar alert emails with Ollama"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "beautifulsoup4",
+    "requests",
+    "pymupdf",
+    "rich",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+]
+
+[project.scripts]
+scholar-digest = "scholar_digest.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
